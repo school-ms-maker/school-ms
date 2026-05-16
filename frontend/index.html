@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduManage — School Management System</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏫</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     LOGIN PAGE
+══════════════════════════════════════ -->
+<div id="login-page">
+  <div class="login-left">
+    <div class="login-brand">
+      <div class="school-icon">🏫</div>
+      <h1>EduManage</h1>
+      <div class="login-divider"></div>
+      <p>Professional School Management<br>Built for modern institutions.</p>
+    </div>
+    <div class="login-features">
+      <div class="login-feat"><span>🎓</span> Student & Teacher Management</div>
+      <div class="login-feat"><span>📊</span> Exams & Results Tracking</div>
+      <div class="login-feat"><span>💰</span> Fee & Attendance System</div>
+      <div class="login-feat"><span>🔐</span> Secure PIN Lock</div>
+    </div>
+  </div>
+  <div class="login-right">
+    <div class="login-form-wrap">
+      <div class="login-logo-sm">🏫</div>
+      <h2>Welcome Back</h2>
+      <p class="subtitle">Sign in to your admin dashboard</p>
+      <div id="login-error" class="alert alert-error hidden"></div>
+      <form id="login-form" autocomplete="off">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" placeholder="admin" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" style="margin-top:0.5rem;">
+          <span id="login-btn-text">Sign In</span>
+          <span id="login-btn-spinner" class="spinner hidden"></span>
+        </button>
+      </form>
+      <p class="text-sm text-center mt-4" style="color:var(--gray-400);">
+        Default credentials: <strong>admin</strong> / <strong>admin123</strong>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PIN LOCK SCREEN
+══════════════════════════════════════ -->
+<div id="pin-screen" class="hidden">
+  <div class="pin-overlay">
+    <div class="pin-box">
+      <div class="pin-icon">🔐</div>
+      <h2>Session Locked</h2>
+      <p id="pin-subtitle">Enter your 4-digit PIN to continue</p>
+      <div class="pin-dots">
+        <span class="pin-dot" id="pd-0"></span>
+        <span class="pin-dot" id="pd-1"></span>
+        <span class="pin-dot" id="pd-2"></span>
+        <span class="pin-dot" id="pd-3"></span>
+      </div>
+      <div id="pin-error" class="pin-error hidden">Incorrect PIN. Try again.</div>
+      <div class="pin-pad">
+        <button class="pin-key" onclick="PinLock.press('1')">1</button>
+        <button class="pin-key" onclick="PinLock.press('2')">2</button>
+        <button class="pin-key" onclick="PinLock.press('3')">3</button>
+        <button class="pin-key" onclick="PinLock.press('4')">4</button>
+        <button class="pin-key" onclick="PinLock.press('5')">5</button>
+        <button class="pin-key" onclick="PinLock.press('6')">6</button>
+        <button class="pin-key" onclick="PinLock.press('7')">7</button>
+        <button class="pin-key" onclick="PinLock.press('8')">8</button>
+        <button class="pin-key" onclick="PinLock.press('9')">9</button>
+        <button class="pin-key pin-key-clear" onclick="PinLock.clear()">⌫</button>
+        <button class="pin-key" onclick="PinLock.press('0')">0</button>
+        <button class="pin-key pin-key-submit" onclick="PinLock.submit()">✓</button>
+      </div>
+      <button class="btn btn-outline" style="width:100%;margin-top:1rem;" onclick="PinLock.signOut()">Sign Out Instead</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MAIN APP SHELL
+══════════════════════════════════════ -->
+<div id="app" class="hidden">
+
+  <!-- Mobile sidebar backdrop -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop hidden" onclick="app.closeSidebar()"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">🏫</div>
+      <div class="brand-text">EduManage<span>School MS v3.0</span></div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <button class="nav-item" data-page="dashboard" onclick="app.navigate('dashboard')">
+        <span class="nav-icon">📊</span><span class="nav-text">Dashboard</span>
+      </button>
+
+      <div class="nav-section-label">Academics</div>
+      <button class="nav-item" data-page="students" onclick="app.navigate('students')">
+        <span class="nav-icon">🎓</span><span class="nav-text">Students</span>
+      </button>
+      <button class="nav-item" data-page="teachers" onclick="app.navigate('teachers')">
+        <span class="nav-icon">👩‍🏫</span><span class="nav-text">Teachers</span>
+      </button>
+      <button class="nav-item" data-page="attendance" onclick="app.navigate('attendance')">
+        <span class="nav-icon">📅</span><span class="nav-text">Attendance</span>
+      </button>
+      <button class="nav-item" data-page="exams" onclick="app.navigate('exams')">
+        <span class="nav-icon">📝</span><span class="nav-text">Exams & Results</span>
+      </button>
+      <button class="nav-item" data-page="timetable" onclick="app.navigate('timetable')">
+        <span class="nav-icon">🕒</span><span class="nav-text">Timetable</span>
+      </button>
+
+      <div class="nav-section-label">Finance</div>
+      <button class="nav-item" data-page="fees" onclick="app.navigate('fees')">
+        <span class="nav-icon">💰</span><span class="nav-text">Fee Management</span>
+      </button>
+
+      <div class="nav-section-label">System</div>
+      <button class="nav-item" data-page="settings" onclick="app.navigate('settings')">
+        <span class="nav-icon">⚙️</span><span class="nav-text">Settings</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="admin-card">
+        <div class="admin-avatar" id="sidebar-admin-avatar">A</div>
+        <div class="admin-info">
+          <div class="admin-name" id="sidebar-admin-name">Admin</div>
+          <div class="admin-role">Administrator</div>
+        </div>
+        <button class="logout-btn" onclick="app.logout()" title="Logout">🚪</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-content" id="main-content">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" onclick="app.toggleSidebar()" id="sidebar-toggle">☰</button>
+        <div class="topbar-title" id="topbar-title">Dashboard</div>
+      </div>
+      <div class="topbar-right">
+        <span id="topbar-date" class="topbar-date"></span>
+        <button class="topbar-lock-btn" onclick="PinLock.lock()" title="Lock Screen">🔐</button>
+      </div>
+    </div>
+
+    <!-- Pages -->
+    <div class="page-content">
+      <div id="page-dashboard"  class="page-section"></div>
+      <div id="page-students"   class="page-section hidden"></div>
+      <div id="page-teachers"   class="page-section hidden"></div>
+      <div id="page-attendance" class="page-section hidden"></div>
+      <div id="page-exams"      class="page-section hidden"></div>
+      <div id="page-timetable"  class="page-section hidden"></div>
+      <div id="page-fees"       class="page-section hidden"></div>
+      <div id="page-settings"   class="page-section hidden"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+<!-- Scripts (order matters) -->
+<script src="/js/api.js"></script>
+<script src="/js/utils.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/pinlock.js"></script>
+<script src="/js/dashboard.js"></script>
+<script src="/js/students.js"></script>
+<script src="/js/teachers.js"></script>
+<script src="/js/attendance.js"></script>
+<script src="/js/exams.js"></script>
+<script src="/js/timetable.js"></script>
+<script src="/js/fees.js"></script>
+<script src="/js/settings.js"></script>
+<script src="/js/app.js"></script>
+<script>
+  document.getElementById('topbar-date').textContent = new Date().toLocaleDateString('en-US',{
+    weekday:'short', year:'numeric', month:'short', day:'numeric'
+  });
+</script>
+</body>
+</html>
